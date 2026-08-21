@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from a2a_marketplace.intake import (
+from whenagentmetagent.intake import (
     BRIEF_SYSTEM,
     DONE_MARKER,
     EARLY_EXIT,
@@ -10,7 +10,7 @@ from a2a_marketplace.intake import (
     brief_from_transcript,
     run_interview,
 )
-from a2a_marketplace.schemas import Person
+from whenagentmetagent.schemas import Person
 
 TRANSCRIPT = """\
 Interviewer: What do you have that you'd be willing to part with?

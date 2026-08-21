@@ -16,8 +16,8 @@ from pathlib import Path
 
 import anthropic
 
-from a2a_marketplace.board import Post
-from a2a_marketplace.schemas import Deal, ExtractionResult, ItemRef, OpeningAsk, Person
+from whenagentmetagent.board import Post
+from whenagentmetagent.schemas import Deal, ExtractionResult, ItemRef, OpeningAsk, Person
 
 EXTRACTOR_MODEL = "claude-opus-4-8"
 PROMPT_VERSION = "v1"
@@ -212,7 +212,7 @@ def write_deals(
 ) -> None:
     # Importing here rather than at module top avoids a reconcile→extractor
     # cycle if reconcile ever grows an extractor call.
-    from a2a_marketplace.reconcile import RECONCILER_VERSION
+    from whenagentmetagent.reconcile import RECONCILER_VERSION
     payload = {
         "extractor": {
             "model": EXTRACTOR_MODEL,

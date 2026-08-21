@@ -1,6 +1,6 @@
 """Web app that collects marketplace interviews.
 
-One FastAPI module. Imports `a2a_marketplace.intake` directly so the interviewer
+One FastAPI module. Imports `whenagentmetagent.intake` directly so the interviewer
 prompt, follow-up probe, and brief generator are shared with the CLI - no
 duplicated prompts, no drift. Postgres in production (Supabase, via
 Railway's `DATABASE_URL` env), SQLite for tests. Schema is a single
@@ -34,7 +34,7 @@ from sqlalchemy import Engine, String, and_, create_engine, or_
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 from sqlalchemy.types import JSON, DateTime, Numeric
 
-from a2a_marketplace.intake import (
+from whenagentmetagent.intake import (
     DONE_MARKER,
     INTERVIEWER_MODEL,
     INTERVIEWER_SYSTEM,
@@ -125,7 +125,7 @@ async def _lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="a2a-marketplace interviewer", lifespan=_lifespan)
+app = FastAPI(title="whenagentmetagent interviewer", lifespan=_lifespan)
 
 TEMPLATES = Jinja2Templates(
     directory=str(Path(__file__).parent / "interviewer_web_templates")

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
+from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
 
 
 def _fake_client_returning(content: str) -> MagicMock:

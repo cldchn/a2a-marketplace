@@ -11,7 +11,7 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-from a2a_marketplace.board import Board
+from whenagentmetagent.board import Board
 
 
 def _slug(name: str) -> str:

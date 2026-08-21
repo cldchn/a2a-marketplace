@@ -1,9 +1,9 @@
 from decimal import Decimal
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.schemas import Person, SellItem, Turn
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.schemas import Person, SellItem, Turn
 
 MAYA = Person(
     person="maya",

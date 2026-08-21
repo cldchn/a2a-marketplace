@@ -41,14 +41,14 @@ import os
 
 import openai
 
-from a2a_marketplace.board import Post
-from a2a_marketplace.schemas import Turn
+from whenagentmetagent.board import Post
+from whenagentmetagent.schemas import Turn
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 EMPTY_BOARD = "The board is empty. You have the floor first."
 
-# JSON Schema matching a2a_marketplace.schemas.Turn. Kept literal (not derived from
+# JSON Schema matching whenagentmetagent.schemas.Turn. Kept literal (not derived from
 # the pydantic model at runtime) because OpenRouter's structured-output path
 # expects a *fully-inlined* schema and refuses $ref / definitions on some
 # provider paths. Keep this in sync with schemas.Turn.

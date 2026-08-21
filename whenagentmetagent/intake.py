@@ -17,7 +17,7 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
-from a2a_marketplace.schemas import BuyItem, Person, SellItem
+from whenagentmetagent.schemas import BuyItem, Person, SellItem
 
 
 class BriefOutput(BaseModel):

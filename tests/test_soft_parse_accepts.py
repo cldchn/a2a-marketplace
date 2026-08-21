@@ -14,11 +14,11 @@ from pathlib import Path
 
 import pytest
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.market import Market, _reads_as_accept
-from a2a_marketplace.schemas import Offer, Person, SellItem, Turn
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.market import Market, _reads_as_accept
+from whenagentmetagent.schemas import Offer, Person, SellItem, Turn
 
 
 def _seller(name: str, items: list[SellItem]) -> Person:

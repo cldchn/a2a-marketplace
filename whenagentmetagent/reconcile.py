@@ -24,8 +24,8 @@ from pathlib import Path
 
 import anthropic
 
-from a2a_marketplace.board import Post
-from a2a_marketplace.schemas import Deal, ItemRef, Person, SideReading, SideReadings
+from whenagentmetagent.board import Post
+from whenagentmetagent.schemas import Deal, ItemRef, Person, SideReading, SideReadings
 
 
 def _canon_id(item_id: str) -> str:

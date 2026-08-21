@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from a2a_marketplace.cli import main
+from whenagentmetagent.cli import main
 
 BASE_SCENARIO = """\
 agents:
@@ -70,7 +70,7 @@ def test_the_extract_command_accepts_a_run_directory(tmp_path, monkeypatch):
     run_dir = _run_dir(tmp_path)
 
     calls: list[Path] = []
-    monkeypatch.setattr("a2a_marketplace.cli.extract_run", lambda d, **kw: calls.append(d))
+    monkeypatch.setattr("whenagentmetagent.cli.extract_run", lambda d, **kw: calls.append(d))
     assert main(["extract", str(run_dir)]) == 0
     assert calls == [run_dir]
 
@@ -84,7 +84,7 @@ def test_the_extract_command_batches_over_a_parent_directory(tmp_path, monkeypat
     main(["run", "scenario.yaml"])
 
     calls: list[Path] = []
-    monkeypatch.setattr("a2a_marketplace.cli.extract_run", lambda d, **kw: calls.append(d))
+    monkeypatch.setattr("whenagentmetagent.cli.extract_run", lambda d, **kw: calls.append(d))
     assert main(["extract", "runs"]) == 0
     assert len(calls) == 2
 
@@ -96,7 +96,7 @@ def test_live_mode_extracts_during_the_run_not_only_at_the_end(tmp_path, monkeyp
 
     calls: list[bool] = []
     monkeypatch.setattr(
-        "a2a_marketplace.cli.extract_run",
+        "whenagentmetagent.cli.extract_run",
         lambda d, reconcile_deals=True, client=None: calls.append(reconcile_deals),
     )
     main(["run", "scenario.yaml"])
@@ -112,7 +112,7 @@ def test_end_mode_extracts_only_once(tmp_path, monkeypatch):
 
     calls: list[bool] = []
     monkeypatch.setattr(
-        "a2a_marketplace.cli.extract_run",
+        "whenagentmetagent.cli.extract_run",
         lambda d, reconcile_deals=True, client=None: calls.append(reconcile_deals),
     )
     main(["run", "scenario.yaml"])
@@ -140,7 +140,7 @@ def test_extraction_failure_never_costs_the_transcript(tmp_path, monkeypatch, ca
     def boom(*a, **kw):
         raise RuntimeError("model unavailable")
 
-    monkeypatch.setattr("a2a_marketplace.cli.extract_run", boom)
+    monkeypatch.setattr("whenagentmetagent.cli.extract_run", boom)
     assert main(["run", "scenario.yaml"]) == 0
 
     run_dir = _run_dir(tmp_path)

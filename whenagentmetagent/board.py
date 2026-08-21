@@ -35,7 +35,7 @@ class Board:
     def resume_from(cls, jsonl_path: Path) -> "Board":
         """Rebuild a board from an existing transcript, ready to append to.
 
-        Used by `a2a-marketplace resume`: the jsonl already contains the posts a
+        Used by `whenagentmetagent resume`: the jsonl already contains the posts a
         crashed run had produced. New posts keep the sequence numbering
         continuous with what is on disk.
         """

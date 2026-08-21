@@ -1,7 +1,7 @@
 from decimal import Decimal
 
-from a2a_marketplace.ledger import apply
-from a2a_marketplace.schemas import BuyItem, Deal, ItemRef, OpeningAsk, Person, SellItem
+from whenagentmetagent.ledger import apply
+from whenagentmetagent.schemas import BuyItem, Deal, ItemRef, OpeningAsk, Person, SellItem
 
 MAYA = Person(
     person="maya",

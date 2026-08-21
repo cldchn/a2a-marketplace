@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from a2a_marketplace.server import create_app
+from whenagentmetagent.server import create_app
 
 
 def _run_dir(tmp_path: Path) -> Path:

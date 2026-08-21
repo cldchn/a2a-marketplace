@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from a2a_marketplace.board import Post
-from a2a_marketplace.schemas import Turn
+from whenagentmetagent.board import Post
+from whenagentmetagent.schemas import Turn
 
 
 class Driver(Protocol):

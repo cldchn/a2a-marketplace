@@ -10,7 +10,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
+from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
 
 
 def _client_returning_in_sequence(*contents: str) -> MagicMock:
@@ -138,7 +138,7 @@ def test_rate_limit_error_triggers_backoff_retry(tmp_path: Path):
     ]
 
     # Skip the real sleep - we don't want tests to actually wait 5 seconds.
-    from a2a_marketplace.drivers import openrouter_driver as odr
+    from whenagentmetagent.drivers import openrouter_driver as odr
     original_backoff = odr.OpenRouterDriver._RATE_LIMIT_BACKOFF_SECONDS
     odr.OpenRouterDriver._RATE_LIMIT_BACKOFF_SECONDS = 0
     try:

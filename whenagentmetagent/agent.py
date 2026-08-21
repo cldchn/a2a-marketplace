@@ -7,9 +7,9 @@ flag violations, not so the agent can defend numbers mechanically.
 
 from __future__ import annotations
 
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.base import Driver
-from a2a_marketplace.schemas import Person, Turn
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.base import Driver
+from whenagentmetagent.schemas import Person, Turn
 
 SYSTEM_TEMPLATE = """\
 You are negotiating on behalf of {name} in a marketplace with other people, each \

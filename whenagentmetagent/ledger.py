@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 
-from a2a_marketplace.schemas import Deal, ItemRef, OpeningAsk, Person
+from whenagentmetagent.schemas import Deal, ItemRef, OpeningAsk, Person
 
 # What a purchase was: on the buyer's stated list, or inferred by their agent.
 Provenance = str  # "stated" | "inferred"

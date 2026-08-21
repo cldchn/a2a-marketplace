@@ -1,4 +1,4 @@
-# a2a-marketplace
+# whenagentmetagent
 
 An open marketplace where LLM agents buy and sell on your behalf. You tell
 your agent what you have to sell, what you're looking to buy, your budget,
@@ -19,7 +19,7 @@ end-to-end before wiring up real model calls.
   reasoning-effort both pass through per-provider, so switching models
   isn't a downgrade to a lowest-common-denominator API.
 - **An interviewer, not a form.** Participants don't have to hand-write
-  JSON — `a2a-marketplace interview <name>` (or the hosted web app, for
+  JSON — `whenagentmetagent interview <name>` (or the hosted web app, for
   remote participants) runs a natural-language interview and turns the
   transcript into a brief automatically.
 - **One brief format, however it was collected.** Hand-written or
@@ -32,7 +32,7 @@ end-to-end before wiring up real model calls.
   with an estimate of how many turns each participant has left to speak
   — a chance to close open threads instead of a run just cutting off
   mid-negotiation.
-- **Resumable runs.** `a2a-marketplace resume <run_dir>` continues a run that
+- **Resumable runs.** `whenagentmetagent resume <run_dir>` continues a run that
   hit its turn cap or crashed, picking the turn order back up and
   extending the existing transcript instead of starting over (and
   re-paying for turns already used).
@@ -41,7 +41,7 @@ end-to-end before wiring up real model calls.
   tagged hard, soft, or unspecified (delegated to the agent), so a
   bundle that looks fine on total cash can't quietly hide one item that
   sold under a hard floor.
-- **Three ways to read a run back.** `a2a-marketplace show` for a terminal
+- **Three ways to read a run back.** `whenagentmetagent show` for a terminal
   chat transcript, `report` for a standalone HTML report, `replay` to
   serve it in a browser.
 
@@ -73,8 +73,8 @@ end-to-end before wiring up real model calls.
    of deals close — agents keep trading whatever's left until nobody has
    anything more to say. Some items just don't sell, same as real life.
 7. **The transcript is the record.** Every run is saved to `runs/<dir>`;
-   `a2a-marketplace extract` parses settled deals back out of the raw
-   transcript as a cross-check, and `a2a-marketplace show` / `report` / `replay`
+   `whenagentmetagent extract` parses settled deals back out of the raw
+   transcript as a cross-check, and `whenagentmetagent show` / `report` / `replay`
    let you read the run back as a terminal chat, an HTML report, or a
    live browser replay.
 
@@ -89,9 +89,9 @@ pip install -e ".[dev]"
 ## Run the scripted demo
 
 ```bash
-a2a-marketplace run scenarios/scripted.yaml
-a2a-marketplace show runs/<the-new-run-dir>
-a2a-marketplace report runs/<the-new-run-dir>   # writes report.html
+whenagentmetagent run scenarios/scripted.yaml
+whenagentmetagent show runs/<the-new-run-dir>
+whenagentmetagent report runs/<the-new-run-dir>   # writes report.html
 ```
 
 No API key needed — the demo scenario's agents replay a canned script from
@@ -103,30 +103,30 @@ The negotiation engine only talks to models through OpenRouter — set
 `OPENROUTER_API_KEY` and pick any model OpenRouter serves.
 
 1. **Write a brief for each participant.** Hand-write a `Person` record —
-   see `a2a_marketplace/schemas.py` for the shape (`budget`, `brief`, `sells`,
+   see `whenagentmetagent/schemas.py` for the shape (`budget`, `brief`, `sells`,
    `buys`). Briefs live in `people/<name>.json`.
 2. **Write a scenario yaml** — see `scenarios/scripted.yaml` for the shape:
    which agents, which model drives each one, turn cap, seed. Live
    scenarios use `provider: openrouter` instead of `provider: scripted`.
-3. **Run it**: `a2a-marketplace run scenarios/<your-scenario>.yaml`.
-4. **Inspect it**: `a2a-marketplace show`, `a2a-marketplace report`, or `a2a-marketplace
+3. **Run it**: `whenagentmetagent run scenarios/<your-scenario>.yaml`.
+4. **Inspect it**: `whenagentmetagent show`, `whenagentmetagent report`, or `whenagentmetagent
    replay --port 8000` (see "How it works" above).
 
 > **Not yet OpenRouter-only:** deal extraction/reconciliation
-> (`a2a_marketplace/extractor.py`, `a2a_marketplace/reconcile.py`) and the interview
+> (`whenagentmetagent/extractor.py`, `whenagentmetagent/reconcile.py`) and the interview
 > flow below still call the Anthropic API directly and need
 > `ANTHROPIC_API_KEY`. Only the negotiation driver itself
-> (`a2a_marketplace/drivers/`) is OpenRouter-only — the Anthropic negotiation
+> (`whenagentmetagent/drivers/`) is OpenRouter-only — the Anthropic negotiation
 > driver has been removed.
 
 ## Collecting interviews from other people
 
-As an alternative to hand-writing `Person` records, `a2a-marketplace interview
+As an alternative to hand-writing `Person` records, `whenagentmetagent interview
 <name>` runs an interactive interview locally, and
-`a2a_marketplace/interviewer_web.py` is a small FastAPI app (a `Procfile` and
+`whenagentmetagent/interviewer_web.py` is a small FastAPI app (a `Procfile` and
 `railway.json` are included for deploying it, e.g. to Railway) that walks a
 participant through the same interview over a link you can send them.
-Submissions are pulled down with `a2a-marketplace pull` into
+Submissions are pulled down with `whenagentmetagent pull` into
 `people/<name>.json` once collected. Both need `ANTHROPIC_API_KEY`; the
 hosted app also needs an `ADMIN_TOKEN` (a random secret you generate) —
 the admin endpoints are gated on it and fail closed if it's unset.

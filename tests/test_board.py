@@ -1,6 +1,6 @@
 import json
 
-from a2a_marketplace.board import Board, Post
+from whenagentmetagent.board import Board, Post
 
 
 def test_posts_get_monotonic_sequence_numbers():

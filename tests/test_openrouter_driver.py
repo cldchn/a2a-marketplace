@@ -11,9 +11,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from a2a_marketplace.board import Post
-from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
-from a2a_marketplace.schemas import Turn
+from whenagentmetagent.board import Post
+from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
+from whenagentmetagent.schemas import Turn
 
 
 def _post(seq: int, author: str, text: str) -> Post:
@@ -89,7 +89,7 @@ def test_passes_when_json_is_malformed():
 
 def test_wait_from_rate_limit_error_parses_reset_header():
     from datetime import datetime, timezone
-    from a2a_marketplace.drivers.openrouter_driver import _wait_from_rate_limit_error
+    from whenagentmetagent.drivers.openrouter_driver import _wait_from_rate_limit_error
 
     # ~90 seconds in the future
     reset_ms = int((datetime.now(timezone.utc).timestamp() + 90) * 1000)
@@ -104,14 +104,14 @@ def test_wait_from_rate_limit_error_parses_reset_header():
 
 
 def test_wait_from_rate_limit_error_falls_back_when_header_missing():
-    from a2a_marketplace.drivers.openrouter_driver import _wait_from_rate_limit_error
+    from whenagentmetagent.drivers.openrouter_driver import _wait_from_rate_limit_error
 
     err = "Error code: 429 - some other message with no reset field"
     assert _wait_from_rate_limit_error(err, fallback_seconds=42.0) == 42.0
 
 
 def test_wait_from_rate_limit_error_falls_back_when_reset_is_in_the_past():
-    from a2a_marketplace.drivers.openrouter_driver import _wait_from_rate_limit_error
+    from whenagentmetagent.drivers.openrouter_driver import _wait_from_rate_limit_error
 
     err = (
         "Error code: 429 - {'metadata': {'headers': "
@@ -286,7 +286,7 @@ class _ProviderResponse:
 
 
 def _provider_driver(response, tmp_path=None):
-    from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
+    from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
 
     drv = OpenRouterDriver(model="deepseek/deepseek-v4-flash-0731")
     if tmp_path is not None:
@@ -367,7 +367,7 @@ class _EmptyBodyResponse:
 
 def _sequence_driver(responses, tmp_path=None):
     """Driver that returns each response in turn, so a retry can be observed."""
-    from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
+    from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
 
     drv = OpenRouterDriver(model="x-ai/grok-4.6")
     if tmp_path is not None:

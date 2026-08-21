@@ -1,7 +1,7 @@
-"""End-to-end test of `a2a-marketplace pull` against an in-process web app.
+"""End-to-end test of `whenagentmetagent pull` against an in-process web app.
 
 The CLI uses `httpx.get` and `httpx.post`; the test monkeypatches those on
-`a2a_marketplace.cli` to redirect through a FastAPI TestClient. The TestClient
+`whenagentmetagent.cli` to redirect through a FastAPI TestClient. The TestClient
 shares the same in-memory DB as the seeded row via SQLAlchemy StaticPool.
 """
 from __future__ import annotations
@@ -19,8 +19,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from a2a_marketplace.cli import cmd_pull
-from a2a_marketplace.interviewer_web import Interview, app, get_session, init_db
+from whenagentmetagent.cli import cmd_pull
+from whenagentmetagent.interviewer_web import Interview, app, get_session, init_db
 
 
 class _HttpxViaTestClient:
@@ -60,10 +60,10 @@ def running_web(monkeypatch):
     app.dependency_overrides[get_session] = _override
     tc = TestClient(app)
 
-    monkeypatch.setattr("a2a_marketplace.cli.httpx", _HttpxViaTestClient(tc))
+    monkeypatch.setattr("whenagentmetagent.cli.httpx", _HttpxViaTestClient(tc))
     monkeypatch.setenv("ADMIN_TOKEN", "secret")
-    monkeypatch.setenv("A2A_MARKETPLACE_WEB_URL", "http://testserver")
-    monkeypatch.setenv("A2A_MARKETPLACE_ADMIN_TOKEN", "secret")
+    monkeypatch.setenv("WHENAGENTMETAGENT_WEB_URL", "http://testserver")
+    monkeypatch.setenv("WHENAGENTMETAGENT_ADMIN_TOKEN", "secret")
 
     yield Session
     app.dependency_overrides.clear()
@@ -134,8 +134,8 @@ def test_pull_skips_when_files_already_present(running_web, tmp_path, monkeypatc
 
 
 def test_pull_bails_without_env(monkeypatch, tmp_path):
-    monkeypatch.delenv("A2A_MARKETPLACE_WEB_URL", raising=False)
-    monkeypatch.delenv("A2A_MARKETPLACE_ADMIN_TOKEN", raising=False)
+    monkeypatch.delenv("WHENAGENTMETAGENT_WEB_URL", raising=False)
+    monkeypatch.delenv("WHENAGENTMETAGENT_ADMIN_TOKEN", raising=False)
     monkeypatch.chdir(tmp_path)
     args = argparse.Namespace(dir="people")
     rc = cmd_pull(args)

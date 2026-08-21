@@ -1,6 +1,6 @@
 import json
 
-from a2a_marketplace.report import build_report, write_report
+from whenagentmetagent.report import build_report, write_report
 
 
 def _run(tmp_path, *, transcript, reasoning, meta=None):

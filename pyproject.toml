@@ -1,5 +1,5 @@
 [project]
-name = "a2a-marketplace"
+name = "whenagentmetagent"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
@@ -22,7 +22,7 @@ dependencies = [
 dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "ruff>=0.6"]
 
 [project.scripts]
-a2a-marketplace = "a2a_marketplace.cli:main"
+whenagentmetagent = "whenagentmetagent.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -33,7 +33,7 @@ build-backend = "hatchling.build"
 # "auto-detect a directory matching the project name" heuristic even though
 # local editable installs work. Pinning it removes the guess.
 [tool.hatch.build.targets.wheel]
-packages = ["a2a_marketplace"]
+packages = ["whenagentmetagent"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -23,13 +23,13 @@ from pathlib import Path
 import httpx
 import yaml
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.market import Market
-from a2a_marketplace.report import write_report
-from a2a_marketplace.runctx import RunContext
-from a2a_marketplace.schemas import Turn, load_person
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.market import Market
+from whenagentmetagent.report import write_report
+from whenagentmetagent.runctx import RunContext
+from whenagentmetagent.schemas import Turn, load_person
 
 
 def _use_utf8_stdout() -> None:
@@ -87,7 +87,7 @@ def _passed(author: str, right: bool) -> str:
 def _build_driver(config: dict):
     provider = config["provider"]
     if provider == "openrouter":
-        from a2a_marketplace.drivers.openrouter_driver import OpenRouterDriver
+        from whenagentmetagent.drivers.openrouter_driver import OpenRouterDriver
 
         # cache_control and reasoning_max_tokens are optional per-agent knobs
         # exposed through the scenario yaml so different agents in the same
@@ -124,10 +124,10 @@ def extract_run(run_dir: Path, *, reconcile_deals: bool = True, client=None) -> 
     `provisional`; the ledger applies those too, because silence is not
     disagreement. Only a genuine dispute is withheld from balances.
     """
-    from a2a_marketplace.board import load_transcript
-    from a2a_marketplace.extractor import extract_full, write_deals
-    from a2a_marketplace.ledger import apply, write_ledger
-    from a2a_marketplace.reconcile import load_settled_offers, reconcile
+    from whenagentmetagent.board import load_transcript
+    from whenagentmetagent.extractor import extract_full, write_deals
+    from whenagentmetagent.ledger import apply, write_ledger
+    from whenagentmetagent.reconcile import load_settled_offers, reconcile
 
     meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
     people = [load_person(Path(p)) for p in meta["people"]]
@@ -153,7 +153,7 @@ def _safe_extract(run_dir: Path, *, reconcile_deals: bool) -> None:
     """Extraction must never cost a good transcript.
 
     The negotiation is the expensive artifact and it is already on disk. A model
-    outage here is recoverable for pennies with `a2a-marketplace extract`; losing the
+    outage here is recoverable for pennies with `whenagentmetagent extract`; losing the
     run is not recoverable at all.
     """
     try:
@@ -236,7 +236,7 @@ def _run(
 
     print(f"run: {ctx.dir}")
     print(
-        f"replay: cd {Path.cwd()}; .\\.venv\\Scripts\\a2a-marketplace.exe replay "
+        f"replay: cd {Path.cwd()}; .\\.venv\\Scripts\\whenagentmetagent.exe replay "
         f"{ctx.dir}\n"
     )
 
@@ -308,7 +308,7 @@ def _run(
     print(f"run complete: {ctx.dir}  ({market.turns_used} turns, {end_reason})")
     print(f"open {report} to read it with the reasoning alongside")
     if mode == "off":
-        print(f"extraction deferred — run `a2a-marketplace extract {ctx.dir}` when you want deals")
+        print(f"extraction deferred — run `whenagentmetagent extract {ctx.dir}` when you want deals")
     return 0
 
 
@@ -460,7 +460,7 @@ def _resume(run_dir: Path, scenario_path: Path) -> int:
     print(f"  remaining turns: {remaining_cap} (total cap {total_cap})")
     print(f"  restored ledger: {sold_before} items already sold")
     print(
-        f"replay: cd {Path.cwd()}; .\\.venv\\Scripts\\a2a-marketplace.exe replay {run_dir}\n"
+        f"replay: cd {Path.cwd()}; .\\.venv\\Scripts\\whenagentmetagent.exe replay {run_dir}\n"
     )
 
     sides = {agent.identity: bool(i) for i, agent in enumerate(agents)}
@@ -536,7 +536,7 @@ def _resume(run_dir: Path, scenario_path: Path) -> int:
 def cmd_pull(args: argparse.Namespace) -> int:
     """Sync submitted interviews from the hosted web app to `people/*.json`.
 
-    Reads A2A_MARKETPLACE_WEB_URL and A2A_MARKETPLACE_ADMIN_TOKEN from env. Downloads every
+    Reads WHENAGENTMETAGENT_WEB_URL and WHENAGENTMETAGENT_ADMIN_TOKEN from env. Downloads every
     submitted-but-not-yet-downloaded row, writes each to
     people/<slug>.interview.txt + people/<slug>.json, then flips the row's
     downloaded_at flag so a second pull sees only new rows.
@@ -544,10 +544,10 @@ def cmd_pull(args: argparse.Namespace) -> int:
     No accept/reject prompt: if a submission looks bogus, delete the file
     locally. The web app URL and token are the gate against noise.
     """
-    base = os.environ.get("A2A_MARKETPLACE_WEB_URL", "").rstrip("/")
-    token = os.environ.get("A2A_MARKETPLACE_ADMIN_TOKEN", "")
+    base = os.environ.get("WHENAGENTMETAGENT_WEB_URL", "").rstrip("/")
+    token = os.environ.get("WHENAGENTMETAGENT_ADMIN_TOKEN", "")
     if not base or not token:
-        print("set A2A_MARKETPLACE_WEB_URL and A2A_MARKETPLACE_ADMIN_TOKEN in the environment.")
+        print("set WHENAGENTMETAGENT_WEB_URL and WHENAGENTMETAGENT_ADMIN_TOKEN in the environment.")
         return 1
 
     out_dir = Path(args.dir)
@@ -592,7 +592,7 @@ def cmd_pull(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     _use_utf8_stdout()
-    parser = argparse.ArgumentParser(prog="a2a-marketplace")
+    parser = argparse.ArgumentParser(prog="whenagentmetagent")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run_cmd = sub.add_parser("run", help="run a market session")
@@ -675,12 +675,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "replay":
         import uvicorn
 
-        from a2a_marketplace.server import create_app
+        from whenagentmetagent.server import create_app
 
         uvicorn.run(create_app(args.run_dir), host="127.0.0.1", port=args.port)
         return 0
     if args.command == "interview":
-        from a2a_marketplace.intake import run_interview
+        from whenagentmetagent.intake import run_interview
 
         run_interview(args.name)
         return 0

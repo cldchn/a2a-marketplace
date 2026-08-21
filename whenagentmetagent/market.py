@@ -33,9 +33,9 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Literal
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.schemas import Offer, Turn
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.schemas import Offer, Turn
 
 
 def _canonicalize(item_id: str) -> str:

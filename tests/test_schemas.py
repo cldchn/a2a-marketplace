@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from a2a_marketplace.schemas import (
+from whenagentmetagent.schemas import (
     ExtractionResult,
     ItemRef,
     OpeningAsk,

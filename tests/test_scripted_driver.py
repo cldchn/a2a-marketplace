@@ -1,7 +1,7 @@
 import pytest
 
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.schemas import Turn
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.schemas import Turn
 
 
 def _turn(text: str) -> Turn:

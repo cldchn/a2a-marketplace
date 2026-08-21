@@ -1,11 +1,11 @@
 import itertools
 from decimal import Decimal
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.market import Market
-from a2a_marketplace.schemas import Person, SellItem, Turn
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.market import Market
+from whenagentmetagent.schemas import Person, SellItem, Turn
 
 
 def _person(name: str) -> Person:

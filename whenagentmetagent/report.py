@@ -164,7 +164,7 @@ def _deals_panel(deals: list[dict], ledger: dict, extracted: bool = True) -> str
             return (
                 '<p class="muted">This run has not been extracted yet, so no deals '
                 "have been read out of the conversation. Run "
-                "<code>a2a-marketplace extract</code> over it - the transcript is all "
+                "<code>whenagentmetagent extract</code> over it - the transcript is all "
                 "that is needed, and it can be done at any time.</p>"
             )
         return (
@@ -368,7 +368,7 @@ def build_report(run_dir: Path) -> str:
         )
     else:
         stats = f"{len(transcript)} posts"
-    title = html.escape(meta["name"]) if meta.get("name") else "a2a-marketplace"
+    title = html.escape(meta["name"]) if meta.get("name") else "whenagentmetagent"
 
     hues = "".join(
         f"  .s{i} {{ --hue:{fg}; --tint:{bg}; }}\n" for i, (fg, bg) in enumerate(PALETTE)

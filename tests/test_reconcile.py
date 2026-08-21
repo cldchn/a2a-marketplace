@@ -3,16 +3,16 @@ from pathlib import Path
 
 import pytest
 
-from a2a_marketplace.board import load_transcript
-from a2a_marketplace.extractor import extract
-from a2a_marketplace.reconcile import (
+from whenagentmetagent.board import load_transcript
+from whenagentmetagent.extractor import extract
+from whenagentmetagent.reconcile import (
     RECONCILE_SYSTEM,
     _find,
     catalogue_for,
     readings_match,
     reconcile,
 )
-from a2a_marketplace.schemas import Deal, ItemRef, Person, SellItem, SideReading
+from whenagentmetagent.schemas import Deal, ItemRef, Person, SellItem, SideReading
 
 MAYA = Person(
     person="maya",

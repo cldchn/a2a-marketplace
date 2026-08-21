@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pytest
 
-from a2a_marketplace.board import load_transcript
-from a2a_marketplace.extractor import assign_tx_ids, extract, extract_full, tx_id_for
-from a2a_marketplace.schemas import Deal, ItemRef, Person, SellItem
+from whenagentmetagent.board import load_transcript
+from whenagentmetagent.extractor import assign_tx_ids, extract, extract_full, tx_id_for
+from whenagentmetagent.schemas import Deal, ItemRef, Person, SellItem
 
 MAYA = Person(
     person="maya",

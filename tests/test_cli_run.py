@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from a2a_marketplace.cli import main
+from whenagentmetagent.cli import main
 
 SCENARIO = """\
 agents:

@@ -8,11 +8,11 @@ their own state from prior settlements involving them.
 from decimal import Decimal
 from pathlib import Path
 
-from a2a_marketplace.agent import Agent
-from a2a_marketplace.board import Board
-from a2a_marketplace.drivers.scripted import ScriptedDriver
-from a2a_marketplace.market import Market, _format_balances, _fmt_amount
-from a2a_marketplace.schemas import Offer, Person, SellItem, Turn
+from whenagentmetagent.agent import Agent
+from whenagentmetagent.board import Board
+from whenagentmetagent.drivers.scripted import ScriptedDriver
+from whenagentmetagent.market import Market, _format_balances, _fmt_amount
+from whenagentmetagent.schemas import Offer, Person, SellItem, Turn
 
 
 def _seller(name: str) -> Person:

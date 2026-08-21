@@ -16,8 +16,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from a2a_marketplace.intake import DONE_MARKER, BriefOutput
-from a2a_marketplace.interviewer_web import (
+from whenagentmetagent.intake import DONE_MARKER, BriefOutput
+from whenagentmetagent.interviewer_web import (
     Interview,
     app,
     get_anthropic_client,
