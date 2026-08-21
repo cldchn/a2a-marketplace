@@ -1,0 +1,26 @@
+# Run artifacts — regenerated every run, never source of truth
+runs/
+
+# Local SQLite scratch files (interviewer-web dev DB)
+*.db
+*.db-journal
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

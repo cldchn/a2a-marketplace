@@ -1,0 +1,35 @@
+name: Commit message hygiene
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-commit-messages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject co-author and session trailers
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              RANGE="$(git rev-list --max-parents=0 HEAD)..${{ github.sha }}"
+            else
+              RANGE="$BEFORE..${{ github.sha }}"
+            fi
+          fi
+
+          BAD=$(git log "$RANGE" --format='%H %B' | grep -iE '^(co-authored-by|[a-z-]*-session):' || true)
+          if [ -n "$BAD" ]; then
+            echo "Found a co-author or session trailer in commit message(s):"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "No co-author or session trailers found."

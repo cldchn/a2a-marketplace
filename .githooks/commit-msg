@@ -1,0 +1,12 @@
+#!/bin/sh
+# Hard-reject any commit message that credits a co-author or links a
+# third-party session. This is a solo-maintained repo; there is no
+# legitimate reason for either trailer to appear.
+
+msg_file="$1"
+
+if grep -qiE '^(co-authored-by|[a-z-]*-session):' "$msg_file"; then
+  echo "commit-msg hook: refusing commit - message contains a co-author or session trailer." >&2
+  echo "Remove that trailer and commit again." >&2
+  exit 1
+fi

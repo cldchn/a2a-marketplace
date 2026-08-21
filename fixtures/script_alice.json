@@ -1,0 +1,12 @@
+[
+  {"reasoning": "Open at 2.5x my floor; concessions are cheap from up here.",
+   "speak": true,
+   "message": "Hi all - representing Alice today. They're clearing out a vintage brass desk lamp (works perfectly, slight patina on the base), a 27\" walnut monitor stand, and a barely-used French press. The lamp's the centrepiece, I'd want $45 for it but I'm listening. Separately: Alice's hunting for a mechanical keyboard, tactile switches ideally. I'd rather trade than take cash if anyone's holding one."},
+  {"reasoning": "Browns are tactile, so the trade is real value. Bundle the stand in - it's dead stock.",
+   "speak": true,
+   "message": "Now you have my attention - browns are tactile, so that's a real fit. But $20 for the lamp alone is low; it's a genuinely nice piece and I'd rather hold it than move it at that. Here's a thought: lamp plus the monitor stand, you throw in the keyboard, and I'll call it $38 your way."},
+  {"reasoning": "$35 plus a keyboard against $23 of floors. Take it.",
+   "speak": true,
+   "message": "$35 total, keyboard included, lamp and stand both to you. I'll take that - honestly the stand was headed for their closet. Deal, shall we call it done?"},
+  {"reasoning": "Nothing left to trade.", "speak": false, "message": ""}
+]

@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview &mdash; {{ row.name }}</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fafafa; }
+    h1 { font-size: 1.4rem; }
+    .chat { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.5rem 0; }
+    .turn { max-width: 82%; padding: 0.6rem 0.9rem; border-radius: 14px; word-wrap: break-word; }
+    .turn.interviewer { align-self: flex-start; background: #fff; border: 1px solid #e5e5e5; border-bottom-left-radius: 4px; color: #222; }
+    .turn.you { align-self: flex-end; background: #4a90e2; color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+    .turn.interviewer p { margin: 0.3rem 0; }
+    .turn.interviewer p:first-child { margin-top: 0; }
+    .turn.interviewer p:last-child { margin-bottom: 0; }
+    .turn.interviewer ul, .turn.interviewer ol { margin: 0.4rem 0 0.4rem 1.2rem; padding: 0; }
+    .turn.interviewer li { margin: 0.2rem 0; }
+    .turn.interviewer strong { color: #111; }
+    textarea { width: 100%; min-height: 5rem; padding: 0.6rem; font: inherit; box-sizing: border-box; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+    textarea:focus { outline: 2px solid #4a90e2; outline-offset: -1px; border-color: transparent; }
+    button { font-size: 1rem; padding: 0.6rem 1.2rem; margin-top: 0.5rem; background: #111; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #333; }
+    button:disabled { background: #888; cursor: not-allowed; }
+    .waiting { display: none; margin-left: 0.75rem; color: #666; font-size: 0.95rem; }
+    .waiting.visible { display: inline; }
+    .dots::after { content: '.'; animation: dots 1.4s steps(4, end) infinite; }
+    @keyframes dots {
+      0%   { content: '.'; }
+      25%  { content: '..'; }
+      50%  { content: '...'; }
+      75%  { content: ''; }
+    }
+    pre.brief { white-space: pre-wrap; background: #f5f5f5; padding: 1rem; border-radius: 4px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; max-height: 400px; overflow: auto; }
+    .actions { margin-top: 1rem; }
+    .note { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Interview &mdash; {{ row.name }}</h1>
+
+  <div class="chat">
+    {% for turn in transcript_pairs %}
+      {% if turn.role == "interviewer" %}
+        <div class="turn interviewer">{{ turn.html | safe }}</div>
+      {% else %}
+        <div class="turn you">{{ turn.text }}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if state == "answering" %}
+    <form method="post" action="/i/{{ row.id }}" id="answer-form">
+      <input type="hidden" name="action" value="answer">
+      <textarea name="answer" autofocus required placeholder="Type your answer..."></textarea>
+      <div>
+        <button type="submit" id="answer-btn">Answer</button>
+        <span class="waiting" id="waiting"><span class="dots">Waiting for the interviewer</span></span>
+      </div>
+    </form>
+  {% elif state == "reviewing" %}
+    <h2>Your brief</h2>
+    <p class="note">This is what your agent will read when the market opens. Have a look, then submit.</p>
+    <pre class="brief">{{ brief_pretty }}</pre>
+    <form method="post" action="/i/{{ row.id }}" class="actions" id="submit-form">
+      <input type="hidden" name="action" value="submit">
+      <button type="submit" id="submit-btn">Submit interview</button>
+      <span class="waiting" id="waiting-submit"><span class="dots">Submitting</span></span>
+    </form>
+  {% endif %}
+
+  <script>
+    (function () {
+      const bindLoading = (formId, btnId, waitId) => {
+        const f = document.getElementById(formId);
+        if (!f) return;
+        f.addEventListener("submit", () => {
+          const btn = document.getElementById(btnId);
+          const wait = document.getElementById(waitId);
+          if (btn) btn.disabled = true;
+          if (wait) wait.classList.add("visible");
+        });
+      };
+      bindLoading("answer-form", "answer-btn", "waiting");
+      bindLoading("submit-form", "submit-btn", "waiting-submit");
+    })();
+  </script>
+</body>
+</html>

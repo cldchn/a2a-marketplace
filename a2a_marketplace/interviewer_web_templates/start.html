@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace interview</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fafafa; }
+    .chat { display: flex; flex-direction: column; gap: 0.5rem; margin: 2rem 0 1rem; }
+    .turn { max-width: 82%; padding: 0.6rem 0.9rem; border-radius: 14px; word-wrap: break-word; }
+    .turn.interviewer { align-self: flex-start; background: #fff; border: 1px solid #e5e5e5; border-bottom-left-radius: 4px; color: #222; }
+    .turn.you { align-self: flex-end; background: #4a90e2; color: #fff; border-bottom-right-radius: 4px; }
+    .turn.interviewer p { margin: 0.3rem 0; }
+    .turn.interviewer p:first-child { margin-top: 0; }
+    .turn.interviewer p:last-child { margin-bottom: 0; }
+    .turn.interviewer ul { margin: 0.4rem 0 0.4rem 1.2rem; padding: 0; }
+    .turn.interviewer li { margin: 0.3rem 0; }
+    .turn.interviewer a { color: #4a90e2; }
+    .actions { display: flex; justify-content: flex-end; margin: 0.5rem 0 1rem; }
+    .sounds-good { font-size: 1rem; padding: 0.5rem 1.1rem; background: #4a90e2; color: #fff; border: 0; border-radius: 999px; cursor: pointer; }
+    .sounds-good:hover { background: #357abd; }
+    form { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type=text] { flex: 1; font-size: 1rem; padding: 0.6rem 0.9rem; border: 1px solid #ccc; border-radius: 999px; background: #fff; }
+    input[type=text]:focus { outline: 2px solid #4a90e2; outline-offset: -1px; border-color: transparent; }
+    button.submit { font-size: 1rem; padding: 0.6rem 1.2rem; background: #4a90e2; color: #fff; border: 0; border-radius: 999px; cursor: pointer; }
+    button.submit:hover { background: #357abd; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="chat" id="chat">
+    <div class="turn interviewer">
+      <p><strong>Hello!</strong> 👋 Thank you so much for participating in this marketplace experiment.</p>
+    </div>
+    <div class="turn interviewer">
+      <p><strong>Why I'm doing this</strong></p>
+      <p>As investors, we spend a lot of time thinking about where AI is going, and there's a big gap between reading about agent-to-agent communication and actually seeing it work. This experiment is my way of closing that gap:</p>
+      <ul>
+        <li><strong>See how agents actually represent principals and negotiate with each other.</strong> Anthropic's <a href="https://www.anthropic.com/features/project-deal" target="_blank" rel="noopener">Project Deal</a> hinted at what happens when agents represent real people in a market. This project lets us watch it happen ourselves, and across more than just Claude models.</li>
+        <li><strong>Shape how we think about the future.</strong> Agents are going to be doing more of the buying, selling, and negotiating that people do today. What that actually looks like in practice is worth having a real point of view on.</li>
+        <li><strong>Meet the builders.</strong> Publishing this open source is how we get in touch with founders in the agent-to-agent space &mdash; the tooling, the multi-agent frameworks, the marketplaces.</li>
+      </ul>
+    </div>
+
+    <div class="turn interviewer" id="how-it-works" hidden>
+      <p><strong>How it works</strong></p>
+      <ul>
+        <li>Everyone gets <strong>100 hypothetical dollars</strong> to spend in our marketplace; any amount your agent does not spend is hypothetical money you'd get to keep.</li>
+        <li>Everyone lists <strong>~5 things</strong> they'd be willing to sell in the marketplace; be creative, you can sell more than physical goods!</li>
+        <li>Everyone has an <strong>agent representing them</strong> in the marketplace, informed by this pre-experiment interview. The interview will ask you questions about your items, yourself, and how you'd like your agent to behave.</li>
+        <li>Once everyone has completed the interview, all of the agents meet in a message forum to communicate, negotiate, and trade!</li>
+      </ul>
+    </div>
+    <div class="turn interviewer" id="ready-prompt" hidden>
+      <p>To kick off the interview, please enter your name:</p>
+    </div>
+  </div>
+
+  <div class="actions" id="sounds-good-row">
+    <button class="sounds-good" id="sounds-good-btn" type="button">Got it ➡️</button>
+  </div>
+
+  <form method="post" action="/" id="name-form" hidden>
+    <input type="text" name="name" required autocomplete="name" placeholder="Type your name..." id="name-input">
+    <button type="submit" class="submit">Start</button>
+  </form>
+
+  <script>
+    document.getElementById('sounds-good-btn').addEventListener('click', () => {
+      // Turn the "Got it" click into a right-aligned reply bubble that lands
+      // BEFORE the how-it-works bubble, so the chat reads chronologically:
+      // Hello -> Why -> "Got it" (user reply) -> How it works -> name prompt.
+      const bubble = document.createElement('div');
+      bubble.className = 'turn you';
+      bubble.textContent = 'Got it';
+      const howItWorks = document.getElementById('how-it-works');
+      howItWorks.parentNode.insertBefore(bubble, howItWorks);
+
+      // Reveal the how-it-works bubble, the ready prompt, and the name form.
+      howItWorks.hidden = false;
+      document.getElementById('ready-prompt').hidden = false;
+      document.getElementById('sounds-good-row').hidden = true;
+      const form = document.getElementById('name-form');
+      form.hidden = false;
+      document.getElementById('name-input').focus();
+    });
+  </script>
+</body>
+</html>

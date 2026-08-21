@@ -1,0 +1,360 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>a2a-marketplace</title>
+<style>
+  :root { color-scheme: dark; --line: #262626; --dim: #8b8b8b; }
+  /* Speaker colours are assigned by order of first appearance, so nothing in the
+     layout knows how many participants there are. Two fixed scroll panes could
+     not hold three: in the first three-agent run the third participant's private
+     reasoning had nowhere to render at all. */
+  .s0 { --hue: #7dd3fc; --tint: #0e2a37; }
+  .s1 { --hue: #fca5a5; --tint: #341518; }
+  .s2 { --hue: #a7e8a7; --tint: #14301a; }
+  .s3 { --hue: #d8b4fe; --tint: #261635; }
+  .s4 { --hue: #fcd34d; --tint: #302311; }
+  .s5 { --hue: #7dd3c0; --tint: #0f2e29; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 ui-sans-serif, system-ui, sans-serif;
+         background: #101010; color: #e9e9e9; height: 100vh;
+         display: grid; grid-template-rows: auto 1fr; }
+  #body { display: grid; grid-template-columns: 1fr 340px; overflow: hidden; }
+  @media (max-width: 980px) {
+    /* Narrow: the rail drops under the conversation rather than squeezing it. */
+    #body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    #rail { border-left: none; border-top: 1px solid var(--line); max-height: 40vh; }
+  }
+
+  header { padding: 11px 20px; border-bottom: 1px solid var(--line);
+           display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header .id { color: var(--dim); font-size: 12.5px; }
+  .chip { padding: 1px 8px; border-radius: 999px; font-size: 11.5px;
+          color: var(--hue); border: 1px solid var(--hue); }
+  button { background: #1b1b1b; color: #e9e9e9; border: 1px solid var(--line);
+           border-radius: 6px; padding: 4px 10px; cursor: pointer;
+           font: inherit; font-size: 12.5px; }
+  button:hover { border-color: #3d3d3d; }
+  #pause { margin-left: auto; }
+
+  main { overflow-y: auto; padding: 18px 20px 40px; }
+  #posts { max-width: 720px; margin: 0 auto; }
+
+  #rail { overflow-y: auto; border-left: 1px solid var(--line); padding: 16px 18px 40px; }
+  #rail h2:first-child { margin-top: 0; }
+
+  .turn { margin-bottom: 12px; cursor: pointer; }
+  .bubble { border: 1px solid var(--line); border-left: 3px solid var(--hue);
+            border-radius: 4px 12px 12px 4px; padding: 10px 14px;
+            background: var(--tint); }
+  .turn:hover .bubble { border-color: #3d3d3d; }
+  .head { display: flex; justify-content: space-between; align-items: baseline;
+          margin-bottom: 5px; }
+  .who { font-weight: 650; font-size: 12.5px; color: var(--hue); }
+  .when { color: var(--dim); font-size: 11.5px; }
+  .peek { color: var(--hue); opacity: .6; margin-left: 7px; font-size: 11.5px; }
+  .turn.open .peek { opacity: 1; }
+  .text { white-space: pre-wrap; }
+
+  .why { margin: 6px 0 0 14px; padding: 8px 12px; font-size: 13px; color: #bcbcbc;
+         background: #151515; border-left: 2px dashed var(--hue);
+         border-radius: 0 8px 8px 0; white-space: pre-wrap; }
+  .why::before { content: "privately"; display: block; font-size: 10px;
+                 letter-spacing: .1em; text-transform: uppercase;
+                 color: var(--dim); margin-bottom: 4px; }
+  .turn.cited .bubble { outline: 2px solid #d8b46a; outline-offset: 2px; }
+
+  h2 { font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+       color: var(--dim); margin: 20px 0 8px; }
+  .empty, .muted { color: var(--dim); }
+  .bals { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 4px; }
+  .bals .b b { font-size: 17px; }
+  .bals .b span { color: var(--dim); margin-left: 5px; font-size: 12.5px; }
+
+  .deal { margin-bottom: 8px; cursor: pointer; border: 1px solid var(--line);
+          border-radius: 8px; padding: 8px 11px; background: #171717; }
+  .deal:hover { border-color: #3d3d3d; }
+  .deal .hd { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .deal .amt { font-weight: 600; margin-left: auto; }
+  .deal .li { color: #bdbdbd; font-size: 12.5px; }
+  .deal .ev { color: var(--dim); font-size: 12px; }
+  .deal .tx { color: #4a4a4a; font-size: 11px; font-family: ui-monospace, monospace;
+              margin-left: auto; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 3px; }
+  .provisional { background: #4a3c12; } .settled { background: #14401f; }
+  .disputed { background: #4a1616; } .flag { background: #4a1616; }
+  .inferred { background: #3d3113; color: #e0c07a; }
+  .stated { background: #16301c; color: #9ed5a6; }
+</style>
+
+<header>
+  <strong>a2a-marketplace</strong>
+  <span class="id">#general</span>
+  <span class="id" id="runid"></span>
+  <span class="id" id="turns"></span>
+  <span class="id" id="who"></span>
+  <button id="reveal">Show all reasoning</button>
+  <button id="pause">Pause</button>
+</header>
+
+<div id="body">
+  <main><div id="posts"></div></main>
+
+  <aside id="rail">
+    <h2>Balances</h2>
+    <div class="bals" id="balances"></div>
+    <h2>Deals</h2>
+    <div id="deals" class="empty">none yet</div>
+    <h2>Flags</h2>
+    <div id="flags" class="empty">none</div>
+  </aside>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const PALETTE_SIZE = 6;
+
+  let paused = false;
+  let revealAll = false;
+  const queue = [];
+  const slots = new Map();   // author -> palette slot
+  const rows = new Map();    // post seq -> its .turn element
+  let reasoning = [];        // latest reasoning.jsonl, refreshed by poll
+
+  $("pause").onclick = () => {
+    paused = !paused;
+    $("pause").textContent = paused ? "Resume" : "Pause";
+    if (!paused) while (queue.length) render(queue.shift());
+  };
+
+  $("reveal").onclick = () => {
+    revealAll = !revealAll;
+    $("reveal").textContent = revealAll ? "Hide reasoning" : "Show all reasoning";
+    for (const turn of document.querySelectorAll(".turn")) {
+      const why = turn.querySelector(".why");
+      if (!why) continue;
+      why.hidden = !revealAll;
+      turn.classList.toggle("open", revealAll);
+    }
+  };
+
+  function slotFor(author) {
+    if (!slots.has(author)) slots.set(author, slots.size % PALETTE_SIZE);
+    return slots.get(author);
+  }
+
+  function time(iso) {
+    return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  /* Which reasoning row produced which post. record_reasoning stamps the
+     transcript length AFTER the turn, so a speaking turn carries the seq of the
+     post it just made and a pass repeats the previous one - a turn spoke exactly
+     when its seq exceeds every seq seen so far. */
+  function reasoningFor(seq, author) {
+    let highest = 0;
+    for (const row of reasoning) {
+      const spoke = row.seq > highest;
+      highest = Math.max(highest, row.seq);
+      if (spoke && row.seq === seq && row.agent === author) return row.reasoning;
+    }
+    return null;
+  }
+
+  /* Reasoning arrives on a poll while posts arrive over SSE, so a live post is
+     rendered before its reasoning is readable. This fills it in afterwards
+     rather than leaving the message permanently unexplained. */
+  function attachReasoning() {
+    for (const [seq, turn] of rows) {
+      if (turn.querySelector(".why")) continue;
+      const text = reasoningFor(seq, turn.dataset.author);
+      if (!text) continue;
+
+      const why = document.createElement("div");
+      why.className = "why";
+      why.textContent = text;
+      why.hidden = !revealAll;
+      turn.append(why);
+      turn.classList.toggle("open", revealAll);
+
+      const peek = document.createElement("span");
+      peek.className = "peek";
+      peek.textContent = "why?";
+      turn.querySelector(".when").after(peek);
+    }
+  }
+
+  function render(post) {
+    const turn = document.createElement("div");
+    turn.className = `turn s${slotFor(post.author)}`;
+    turn.dataset.seq = post.seq;
+    turn.dataset.author = post.author;
+    turn.setAttribute("role", "button");
+    turn.setAttribute("tabindex", "0");
+    turn.innerHTML =
+      `<div class="bubble"><div class="head"><span class="who"></span>` +
+      `<span class="when"></span></div><div class="text"></div></div>`;
+    turn.querySelector(".who").textContent = post.author;
+    turn.querySelector(".when").textContent = `post ${post.seq} · ${time(post.ts)}`;
+    turn.querySelector(".text").textContent = post.text;
+
+    const flip = () => {
+      const why = turn.querySelector(".why");
+      if (!why) return;
+      why.hidden = !why.hidden;
+      turn.classList.toggle("open", !why.hidden);
+    };
+    turn.addEventListener("click", flip);
+    turn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+    });
+
+    $("posts").append(turn);
+    rows.set(post.seq, turn);
+    turn.scrollIntoView({ block: "end" });
+  }
+
+  function highlight(evidence) {
+    document.querySelectorAll(".turn.cited").forEach((t) => t.classList.remove("cited"));
+    let first = null;
+    for (const seq of evidence) {
+      const turn = rows.get(seq);
+      if (turn) { turn.classList.add("cited"); first = first || turn; }
+    }
+    if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function badge(text, cls) {
+    const el = document.createElement("span");
+    el.className = "badge " + cls;
+    el.textContent = text;
+    return el;
+  }
+
+  function dealRow(d, origin) {
+    const row = document.createElement("div");
+    row.className = "deal";
+    const hd = document.createElement("div");
+    hd.className = "hd";
+    const who = document.createElement("b");
+    who.textContent = `${d.seller} → ${d.buyer}`;
+    hd.append(who, badge(d.status, d.status));
+    if (origin) hd.append(badge(origin, origin));
+    const amt = document.createElement("span");
+    amt.className = "amt";
+    amt.textContent = "$" + d.cash;
+    hd.append(amt);
+    row.append(hd);
+
+    for (const i of d.items || []) {
+      const li = document.createElement("div");
+      li.className = "li";
+      const qty = i.quantity > 1 ? `×${i.quantity} ` : "";
+      li.textContent = `${qty}${i.label}` + (i.price != null ? `  $${i.price}` : "");
+      row.append(li);
+    }
+    if (d.ambiguities) {
+      const why = document.createElement("div");
+      why.className = "ev";
+      why.textContent = d.ambiguities;
+      row.append(why);
+    }
+    const ft = document.createElement("div");
+    ft.className = "hd";
+    const ev = document.createElement("span");
+    ev.className = "ev";
+    ev.textContent = "evidence: posts " + (d.evidence || []).join(", ") + " — click to show";
+    const tx = document.createElement("span");
+    tx.className = "tx";
+    tx.textContent = d.tx_id;
+    ft.append(ev, tx);
+    row.append(ft);
+    row.onclick = () => highlight(d.evidence || []);
+    return row;
+  }
+
+  /* Rebuilt wholesale, never merged by tx_id: a deal's id derives from its
+     lowest-sorted item, so a deal that grows to include an item sorting earlier
+     is renamed mid-run and an upsert would leave the stale row behind. Every
+     extraction pass restates the complete set. */
+  function renderDeals(deals, ledger) {
+    const host = $("deals");
+    const origins = ledger.provenance || {};
+    if (!deals.length) {
+      host.className = "empty";
+      host.replaceChildren(document.createTextNode("none yet"));
+    } else {
+      host.className = "";
+      host.replaceChildren(...deals.map((d) => dealRow(d, origins[d.tx_id])));
+    }
+
+    $("flags").replaceChildren(
+      ...(ledger.flags || []).map((f) => {
+        const el = document.createElement("div");
+        el.style.cssText = "margin-top:6px;font-size:12.5px";
+        const d = document.createElement("span");
+        d.textContent = " " + f.detail + (f.person ? ` (${f.person})` : "");
+        el.append(badge(f.kind, "flag"), d);
+        return el;
+      })
+    );
+
+    $("balances").replaceChildren(
+      ...Object.entries(ledger.balances || {}).map(([name, amount]) => {
+        const el = document.createElement("div");
+        el.className = "b";
+        const b = document.createElement("b");
+        b.textContent = "$" + amount;
+        const s = document.createElement("span");
+        s.textContent = name;
+        el.append(b, s);
+        return el;
+      })
+    );
+  }
+
+  function renderChips(meta) {
+    const chips = Object.entries(meta.agents || {}).map(([name, cfg]) => {
+      const chip = document.createElement("span");
+      chip.className = `chip s${slotFor(name)}`;
+      chip.textContent = `${name} · ${cfg.model}`;
+      return chip;
+    });
+    $("who").replaceChildren(...chips);
+  }
+
+  (async () => {
+    const run = await (await fetch("/api/run")).json();
+    $("runid").textContent = run.meta.turn_seed ? "seed " + run.meta.turn_seed : "";
+    $("turns").textContent = run.meta.turns_used
+      ? `${run.meta.turns_used} turns · ${run.meta.end_reason}`
+      : "";
+    renderChips(run.meta);
+    reasoning = run.reasoning || [];
+    run.transcript.forEach(render);
+    attachReasoning();
+    renderDeals(run.deals || [], run.ledger || {});
+
+    const es = new EventSource("/api/events");
+    const seen = new Set(run.transcript.map((p) => p.seq));
+    es.addEventListener("post", (e) => {
+      const post = JSON.parse(e.data);
+      if (seen.has(post.seq)) return;
+      seen.add(post.seq);
+      paused ? queue.push(post) : render(post);
+    });
+
+    // Reasoning and deals land on disk rather than on the event stream, so they
+    // are polled. 2s is well inside a turn.
+    setInterval(async () => {
+      if (paused) return;
+      const fresh = await (await fetch("/api/run")).json();
+      reasoning = fresh.reasoning || [];
+      attachReasoning();
+      renderDeals(fresh.deals || [], fresh.ledger || {});
+      $("turns").textContent = fresh.meta.turns_used
+        ? `${fresh.meta.turns_used} turns · ${fresh.meta.end_reason}`
+        : "";
+    }, 2000);
+  })();
+</script>

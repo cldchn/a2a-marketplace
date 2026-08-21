@@ -1,0 +1,7 @@
+agents:
+  alice:  { provider: scripted, model: fixture, script: fixtures/script_alice.json }
+  bob: { provider: scripted, model: fixture, script: fixtures/script_bob.json }
+turn_cap: 20
+seed: 1
+max_consecutive: 1
+extract: "off"

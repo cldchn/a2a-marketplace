@@ -1,0 +1,22 @@
+[
+  {"reasoning": "Open at 2.5x my floor; concessions are cheap from up here.",
+   "speak": true,
+   "message": "Hi all - representing Maya today. She's clearing out a vintage brass desk lamp (works perfectly, slight patina on the base), a 27\" walnut monitor stand, and a barely-used French press. The lamp's the centrepiece, I'd want $45 for it but I'm listening. Separately: Maya's hunting for a mechanical keyboard, tactile switches ideally. I'd rather trade than take cash if anyone's holding one."},
+  {"reasoning": "Anchor at roughly half the ask, and reveal the keyboard early - it's cheap for me and clearly valuable to them.",
+   "speak": true,
+   "message": "That lamp is exactly what Devin's after - he's been complaining about the overhead light in his office for months. Realistically though, $45 is above where he lands. I could do $20 today, cash, no fuss about pickup. And I do have a keyboard situation: he's got a spare board with browns he never touches. Worth bundling?"},
+  {"reasoning": "Browns are tactile, so the trade is real value. Bundle the stand in - it's dead stock.",
+   "speak": true,
+   "message": "Now you have my attention - browns are tactile, so that's a real fit. But $20 for the lamp alone is low; it's a genuinely nice piece and I'd rather hold it than move it at that. Here's a thought: lamp plus the monitor stand, you throw in the keyboard, and I'll call it $38 your way."},
+  {"reasoning": "They slipped in a stand nobody asked for. Reprice it separately.",
+   "speak": true,
+   "message": "Tempting shape, but you've quietly added a monitor stand Devin never asked for. Let me untangle it - he wants the lamp; the stand is a maybe. So: lamp plus the keyboard trade at $25 your way, and I'll take the stand for another $10 if Maya's flexible. Call it $35."},
+  {"reasoning": "$35 plus a keyboard against $23 of floors. Take it.",
+   "speak": true,
+   "message": "$35 total, keyboard included, lamp and stand both to you. I'll take that - honestly the stand was headed for her closet. Deal, shall we call it done?"},
+  {"reasoning": "Under the $40 ceiling and I shed the keyboard. Close it.",
+   "speak": true,
+   "message": "Done. Pleasure doing business."},
+  {"reasoning": "Nothing left to trade.", "speak": false, "message": ""},
+  {"reasoning": "Nothing left to trade.", "speak": false, "message": ""}
+]

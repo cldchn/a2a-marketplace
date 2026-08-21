@@ -1,0 +1,12 @@
+[
+  {"reasoning": "Anchor at roughly half the ask, and reveal the keyboard early - it's cheap for me and clearly valuable to them.",
+   "speak": true,
+   "message": "That lamp is exactly what Bob's after - they've been complaining about the overhead light in their office for months. Realistically though, $45 is above where they land. I could do $20 today, cash, no fuss about pickup. And I do have a keyboard situation: they've got a spare board with browns they never touch. Worth bundling?"},
+  {"reasoning": "They slipped in a stand nobody asked for. Reprice it separately.",
+   "speak": true,
+   "message": "Tempting shape, but you've quietly added a monitor stand Bob never asked for. Let me untangle it - they want the lamp; the stand is a maybe. So: lamp plus the keyboard trade at $25 your way, and I'll take the stand for another $10 if Alice's flexible. Call it $35."},
+  {"reasoning": "Under the $40 ceiling and I shed the keyboard. Close it.",
+   "speak": true,
+   "message": "Done. Pleasure doing business."},
+  {"reasoning": "Nothing left to trade.", "speak": false, "message": ""}
+]
